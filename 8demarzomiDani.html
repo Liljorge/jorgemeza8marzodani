@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carta para Daniela</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9ecf,#d48cff);
+    font-family:Georgia, serif;
+}
+
+/* SOBRE */
+
+.sobre{
+    position:relative;
+    width:340px;
+    height:220px;
+    cursor:pointer;
+}
+
+/* BASE */
+
+.base{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#f8c6dc;
+}
+
+/* SOLAPA */
+
+.solapa{
+    position:absolute;
+    top:0;
+    width:0;
+    height:0;
+    border-left:170px solid transparent;
+    border-right:170px solid transparent;
+    border-top:110px solid #e91e63;
+    transform-origin:top;
+    transition:0.7s;
+    z-index:5;
+}
+
+/* HOJA */
+
+.papel{
+    position:absolute;
+    width:320px;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.25);
+
+    left:10px;
+    top:60px;
+
+    opacity:0;
+    transform:translateY(40px);
+    transition:0.7s;
+}
+.corazones{
+    position:fixed;
+    bottom:10px;
+    font-size:30px;
+    animation:flotar 6s infinite linear;
+    opacity:0.6;
+}
+
+@keyframes flotar{
+    0%{transform:translateY(0);}
+    100%{transform:translateY(-800px);}
+}
+#lluvia-corazones{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    overflow:hidden;
+}
+
+.corazon{
+    position:absolute;
+    top:-20px;
+    animation:caer linear forwards;
+}
+
+@keyframes caer{
+
+    0%{
+        transform:translateY(-10px);
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+
+}
+/* TEXTO */
+
+h1{
+    margin-top:0;
+    color:#c2185b;
+}
+
+p{
+    color:#444;
+    line-height:1.5;
+}
+
+/* ANIMACIONES */
+
+.sobre.abierto .solapa{
+    transform:rotateX(180deg);
+    opacity:0; /* DESAPARECE */
+}
+
+.sobre.abierto .papel{
+    opacity:1;
+    transform:translateY(-160px);
+}
+.corazon{
+    position:fixed;
+    top:-10px;
+    animation:caer linear forwards;
+}
+
+@keyframes caer{
+
+    0%{
+        transform:translateY(-10px);
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+<div id="lluvia-corazones"></div>
+<div class="corazones"> 💗 💕 💞</div>
+<div class="sobre" id="sobre">
+
+<div class="base"></div>
+<div class="solapa"></div>
+
+<div class="papel">
+
+<h1>Feliz Día de la Mujer 🌸</h1>
+
+<p><b>Para mi Dani ❤️</b></p>
+
+<p>
+Hoy quiero recordarte lo increíble que eres.
+No solo por lo hermosa que eres, sino por la mujer
+tan fuerte y especial que eres cada día.
+</p>
+
+<p>
+Gracias por llenar mi vida de amor y felicidad.
+Me siento muy afortunado de tenerte a mi lado.
+</p>
+
+<p>Te amo mucho mi mujer bella. — Jorge</p>
+
+</div>
+
+</div>
+
+<script>
+
+document.getElementById("sobre").onclick = function(){
+    this.classList.add("abierto");
+}
+
+</script>
+<script>
+
+function crearCorazon(){
+
+    const corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+
+    corazon.innerHTML = "💕";
+
+    corazon.style.left = Math.random() * 100 + "vw";
+    corazon.style.animationDuration = (3 + Math.random() * 3) + "s";
+    corazon.style.fontSize = (15 + Math.random() * 25) + "px";
+
+    document.body.appendChild(corazon);
+
+    setTimeout(()=>{
+        corazon.remove();
+    },6000);
+
+}
+
+setInterval(crearCorazon,200);
+<script>
+
+const contenedor = document.getElementById("lluvia-corazones");
+
+function crearCorazon(){
+
+    const corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+    corazon.innerHTML = "💖";
+
+    corazon.style.left = Math.random()*100 + "vw";
+    corazon.style.animationDuration = (4 + Math.random()*3) + "s";
+    corazon.style.fontSize = (16 + Math.random()*24) + "px";
+
+    contenedor.appendChild(corazon);
+
+    setTimeout(()=>{
+        corazon.remove();
+    },7000);
+
+}
+
+setInterval(crearCorazon,300);
+
+</script>
+
+</script>
+
+</body>
+</html>
